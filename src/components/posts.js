@@ -6,6 +6,7 @@ import PostForm from "./post-form.js";
 
 export default function Posts() {
     const [posts, setPosts] = useState([]);
+    const [editingPost, setEditingPost] = useState(null);
     useEffect(() => {
         getPosts()
             .then(response => response.data)
@@ -22,10 +23,18 @@ export default function Posts() {
             });
     };
 
+    const startEditing = (post) => {
+        setEditingPost(post);
+    };
+
     return (
         <div>
             <h1>Posts</h1>
-            <PostForm posts={posts} setPosts={setPosts}/>
+            <PostForm
+              posts={posts}
+              setPosts={setPosts}
+              editingPost={editingPost}
+              setEditingPost={setEditingPost}/>
             <ul>
                 {
                     posts.map(post => (
@@ -33,6 +42,7 @@ export default function Posts() {
                             <h2>{post.title}</h2>
                             <p>{post.body}</p>
                             <button onClick={() => handleDelete(post.id)}>Delete</button>
+                            <button onClick={() => startEditing(post)}>Edit</button>
                         </li>
                     ))
                 }
