@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { getPosts, deletePost } from "../services/post-service.js";
+import PostForm from "./post-form.js";
 
 
 export default function Posts() {
@@ -24,6 +25,7 @@ export default function Posts() {
     return (
         <div>
             <h1>Posts</h1>
+            <PostForm posts={posts} setPosts={setPosts}/>
             <ul>
                 {
                     posts.map(post => (
