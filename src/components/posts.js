@@ -8,7 +8,7 @@ export default function Posts() {
     useEffect(() => {
         getPosts()
             .then(response => response.data)
-            .then(console.log)
+            .then(data => setPosts(data))
             .catch((err) => {
                 console.log(err);
             });
